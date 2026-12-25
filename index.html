@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prashanth Kunduru | Senior Data Engineer</title>
+<meta name="author" content="Prashanth Kunduru">
+<meta name="description" content="Senior data engineer working in Spark, Kafka, Flink and Iceberg. Watch a pipeline run and see how I catch bad data.">
+<meta property="og:title" content="Prashanth Kunduru, Senior Data Engineer">
+<meta property="og:description" content="Streaming and lakehouse data engineering across telecom, banking and healthcare.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5a5a5a,#a9a9a9);--line:light-dark(#d6d6d6,#383838);--soft:light-dark(#f1f1f1,#1b1b1b);--red:light-dark(#e4002b,#ff3d57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(33px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:clamp(21px,2.1vw,27px);line-height:1.15}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:12px solid var(--ink);padding:14px max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
+header b{font-weight:800;font-stretch:112%;margin-right:auto}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+@media(max-width:560px){header b{width:100%}header .in{justify-content:space-between;gap:0 12px}}
+</style>
+<header><nav class="in" aria-label="Main"><b>Prashanth Kunduru</b><a href="#how">How I think</a><a href="#work">Work</a><a href="#career">Career</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav></header>
+
+<style>
+#live{margin-top:clamp(20px,2.4vw,32px);border-top:3px solid var(--ink);padding-top:16px;scroll-margin-top:16px}
+.lh{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-bottom:14px}.lh div:first-child{flex:1 1 420px}.lh p{font-weight:600}
+.lb{display:flex;flex-wrap:wrap;gap:8px}
+.lb button:hover,.lb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pipe{display:block;width:100%;height:auto}
+#pipe .rail{stroke:var(--ink);stroke-width:3;fill:none}#pipe .side{stroke:var(--mute);stroke-width:2;stroke-dasharray:5 5;fill:none}
+#pipe .st{fill:var(--ink)}#pipe .stt{fill:var(--bg);font:800 18px Archivo,Helvetica,Arial,sans-serif;text-anchor:middle}
+#pipe .sub{fill:var(--mute);font:500 14px Archivo,Helvetica,Arial,sans-serif;text-anchor:middle}
+#pipe .bin{fill:none;stroke:var(--ink);stroke-width:2}#pipe .binr{stroke:var(--red)}
+#pipe .bt{fill:var(--ink);font:700 14px Archivo,Helvetica,Arial,sans-serif;text-anchor:middle}
+#pipe .slow{fill:var(--red)}
+#pipe .ok{fill:var(--ink);stroke:var(--bg);stroke-width:2}#pipe .dup{fill:var(--red);stroke:var(--bg);stroke-width:2}#pipe .late{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+.sum strong{display:block;font:800 clamp(24px,2.6vw,34px)/1.1 Archivo,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}.sum small{font-size:15px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mute);margin-top:14px}.key i{display:inline-block;width:12px;height:12px;margin-right:7px;background:var(--ink)}.key .d{background:var(--red)}.key .l{background:none;border:3px solid var(--ink)}
+@media(max-width:820px){.sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}}
+</style>
+<style>
+#top{padding-top:clamp(20px,2.6vw,36px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.lead p{font-size:18px}
+.demo{margin-top:clamp(24px,3vw,40px);border-top:3px solid var(--ink);padding-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.bar p{flex:1 1 280px;font-weight:600}
+button{font:600 16px/1.2 Archivo,Helvetica,Arial,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);min-height:44px;padding:8px 14px;cursor:pointer}
+.bar button:hover,.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.feed{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.pay{border:0;padding:0;display:grid;grid-template-rows:auto 20px 122px;text-align:center;min-height:0;font-variant-numeric:tabular-nums}
+.pay span{display:block;padding:8px 2px;font-size:14px;line-height:1.3}
+.pay .s{background:var(--soft)}.pay .o{background:var(--ink);color:var(--bg);margin-bottom:4px}
+.pay i{width:2px;height:100%;background:var(--ink);margin:auto}
+.pay .none{border:2px dashed var(--red);color:var(--red);font-weight:700}
+.pay .dup{background:var(--red);color:light-dark(#fff,#0e0e0e);font-weight:700}
+.pay .late{background:none;border:2px solid var(--ink);color:var(--ink);transform:translateY(34px)}
+.pay:hover .s{outline:2px solid var(--red)}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:0 28px;border-top:1px solid var(--line);margin-top:8px}
+.checks div{padding:16px 0}.checks strong{display:block;font:800 clamp(24px,2.6vw,34px)/1.1 Archivo,Helvetica,Arial,sans-serif;font-stretch:112%;font-variant-numeric:tabular-nums}
+.checks .bad{color:var(--red)}.checks small{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.lead{grid-template-columns:minmax(0,1fr)}.feed{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}.pay{grid-template-rows:auto 14px 104px}.checks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.checks div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}}
+</style>
+<section class="band" id="top"><div class="in">
+<div class="lead">
+<h1>Hi, I'm Prashanth. I build data pipelines you can trust.</h1>
+<p>I'm a senior data engineer in Atlanta. For 7+ years I've worked with telecom, banking and healthcare data, mostly in Spark, Kafka, Flink and Iceberg. This pipeline is running right now. Slow it down and see what happens.</p>
+</div>
+<div id="live">
+<div class="lh"><div><p id="lsay" aria-live="polite"></p></div>
+<div class="lb"><button id="lslow" aria-pressed="false">Slow down Flink</button><button id="lplay">Pause</button></div></div>
+<svg id="pipe" role="img" aria-label="Payments moving from a source through Kafka, Flink and a reconciliation check into an Iceberg table. Duplicates are removed and late payments wait for the next run."></svg>
+<div class="sum"><div><strong id="n0">0</strong><small>Sent</small></div><div><strong id="n1">0</strong><small>Saved in Iceberg</small></div><div><strong id="n2">0</strong><small>Duplicates removed</small></div><div><strong id="n3">0</strong><small>Late, waiting</small></div><div><strong id="n4">0</strong><small>Still moving</small></div></div>
+<div class="key"><span><i></i>Payment</span><span><i class="d"></i>Duplicate</span><span><i class="l"></i>Late</span><span>The last four numbers always add up to the first. This is a simulation in your browser, not company data.</span></div>
+</div>
+<div class="demo" id="game">
+<div class="bar"><p id="hint">Now try to sneak a bad payment past me. Tap any payment to lose it, send it twice or make it late.</p>
+<button id="b-both" data-k="both">Lose one, repeat one</button><button id="b-late" data-k="late">Send one late</button><button id="b-ok" data-k="ok">Clean feed</button></div>
+<div class="feed" id="feed"></div>
+<div class="checks" aria-live="polite">
+<div><small>Row count check</small><strong id="c1"></strong><small id="t1"></small></div>
+<div><small>Total amount check</small><strong id="c2"></strong><small id="t2"></small></div>
+<div><small>My check: match every payment by ID</small><strong id="c3"></strong><small id="t3"></small></div>
+</div>
+<small style="font-size:14px;color:var(--mute)">Top row is the source system, bottom row is what the pipeline delivered. Sample payments, made up for this demo.</small>
+</div>
+</div></section>
+
+<style>
+#why{background:var(--red);color:light-dark(#fff,#0e0e0e)}
+#why .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 48px;align-items:center}
+#why p{font-size:18px}
+@media(max-width:820px){#why .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why"><div class="in">
+<h2>One lost payment plus one duplicate still gives the right row count</h2>
+<p>I handled this for real at Northern Trust, where payment events from Kafka could arrive late or twice. A job that finished was only one check. I reconciled every record against the core banking system, because finance and regulators relied on those reports.</p>
+</div></section>
+
+<style>
+#how{padding-bottom:0}#how h2{margin-bottom:28px}
+.think{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+.think div{border-top:3px solid var(--ink);padding-top:16px}.think h3{margin-bottom:10px}
+@media(max-width:820px){.think{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="in">
+<h2>How I think when something looks wrong</h2>
+<div class="think">
+<div><h3>Is it missing, or just late?</h3><p>That's my first question when a payment total looks low. Late data shows up in the next run. Missing data has to be recovered. The fix is completely different, so I find out before I touch anything.</p></div>
+<div><h3>Which source feeds this?</h3><p>When a dashboard looks stale, I check the input first. For a stream, I look at how far behind we are. For a partner file, I check whether it arrived at all. It saves me from chasing a Spark problem that isn't there.</p></div>
+<div><h3>Can I explain the difference?</h3><p>When old and new numbers don't agree, "close enough" isn't an answer for Finance. I trace the gap until I can point at the exact records behind it.</p></div>
+</div>
+</div></section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 56px;border-top:3px solid var(--ink);padding:26px 0 44px}
+.case:last-child{padding-bottom:0}
+#work h2{margin-bottom:34px}.case h3{margin-bottom:6px}.case .at{color:var(--mute);font-size:15px;margin-bottom:14px}
+.case p+p{margin-top:12px}.case .fig{align-self:center}
+.fig small{display:block;font-size:14px;color:var(--mute);margin-top:10px}
+.part{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.part i{display:block;height:20px;background:var(--ink)}.part i.hot{background:var(--red)}
+.files{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:14px;align-items:center}
+.tiny{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.tiny i{aspect-ratio:1;background:var(--red)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:6px}.big i{height:62px;background:var(--ink)}
+.who{border:2px solid var(--line);padding:14px;margin-bottom:10px;font-size:15px}.who code{display:block;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.who.y{border-color:var(--ink)}.who b{color:var(--red)}.who.y b{color:var(--ink)}
+.flow{display:grid;gap:6px}.flow span{padding:11px 14px;background:var(--soft);font-weight:600;font-size:15px}.flow span.k{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="in">
+<h2>Problems I've solved</h2>
+<article class="case"><div>
+<h3>Recovering a streaming job that was falling behind</h3><p class="at">Spectrum · Flink, Kafka (MSK), EKS</p>
+<p>A Flink job reading network and device telemetry hit backpressure, and its lag kept growing. I traced it to two causes: some Kafka partitions held far more data than others, and one aggregation was too heavy.</p>
+<p>We recovered from the last checkpoint. I then added alerts on lag, backpressure and checkpoint failures, so the next slowdown shows up early.</p></div>
+<div class="fig" id="parts"></div></article>
+<article class="case"><div>
+<h3>Moving finance tables from Hive to Iceberg</h3><p class="at">Northern Trust · Hadoop, Iceberg on S3, Trino, BigQuery</p>
+<p>I led the move from an on-premises Hadoop lake to Iceberg on S3. Copying the data was only part of it. Finance also needed a reason to trust the new tables.</p>
+<p>I compared old and new outputs at the same reporting cutoff, by business date and currency, and traced differences down to the single transaction.</p></div>
+<div class="fig flow"><span>Same reporting cutoff on both sides</span><span>Compare payment counts and amounts</span><span>Split by business date and currency</span><span>Trace each difference to a transaction</span><span class="k">Finance gets an explanation before switching</span></div></article>
+<article class="case"><div>
+<h3>Finding out who was really driving the S3 bill</h3><p class="at">Spectrum · Spark, CloudTrail, FinOps</p>
+<p>The FinOps team could see S3 API costs, but not which project caused them. I built a Spark job that reads CloudTrail data events and splits usage by project.</p>
+<p>The detail that mattered: the caller's identity changes with every temporary session. The role behind the session doesn't, so I grouped by that.</p></div>
+<div class="fig"><div class="who"><b>Changes every session</b><code>userIdentity.arn</code></div><div class="who y"><b>Stable, so costs map to a project</b><code>sessionContext.sessionIssuer.arn</code></div></div></article>
+<article class="case"><div>
+<h3>Keeping lakehouse tables fast as they grow</h3><p class="at">Spectrum · Iceberg, PySpark, EMR, Athena</p>
+<p>Streaming writes leave behind many small files, and queries slow down. I run PySpark compaction that rewrites them into 256–512 MB files, then expire old snapshots and clean up orphan files.</p>
+<p>Daily and hourly hidden partitions mean analysts don't have to know the layout to get a fast query.</p></div>
+<div class="fig"><div class="files"><div class="tiny" id="tiny"></div><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h22M15 5l9 9-9 9" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="big"><i></i><i></i><i></i><i></i></div></div><small>Many small files become a few large ones. Illustration, not to scale.</small></div></article>
+<article class="case"><div>
+<h3>Sharing healthcare data without exposing people</h3><p class="at">Optum · Scala, Spark Structured Streaming, Pub/Sub, BigQuery, Snowflake</p>
+<p>I worked on claims and member data arriving two ways: live events from Kafka and Pub/Sub, and batch files from partners. I wrote the streaming jobs in Scala.</p>
+<p>Before anything reached a shared table, I masked protected health information, so analysts could do their work without seeing sensitive member details.</p></div>
+<div class="fig flow"><span>Events from Kafka and Pub/Sub, files from partners</span><span class="k">Protected health information masked here</span><span>Reporting models in BigQuery and Snowflake</span></div></article>
+</div></section>
+
+<style>
+#career{background:light-dark(#0b0b0b,#1b1b1b);color:#fff;--mute:#b5b5b5;--line:#444;--red:#ff3d57}
+#career h2{margin-bottom:28px}
+.job{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1.3fr);gap:6px 32px;border-top:1px solid var(--line);padding:20px 0}
+.job time{font-weight:800;font-stretch:112%;font-size:20px}.job b{font-size:19px;display:block}.job span{color:var(--mute)}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;border-top:3px solid #fff;padding-top:22px;margin-top:10px}
+.edu b{display:block;font-size:19px}.edu span{color:var(--mute)}
+@media(max-width:820px){.job,.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="career"><div class="in">
+<h2>Where I've done it</h2>
+<div id="jobs"></div>
+<div class="edu"><div><b>Two master's degrees</b><span>Computer Science and Data Science, Missouri State University</span></div><div><b>Bachelor's in ECE</b><span>Electronics and Communication Engineering, JNTUH, India</span></div><div><b>Six published research papers</b><span>I also peer review other researchers' work</span></div></div>
+</div></section>
+
+<style>
+#stack h2{margin-bottom:26px}
+.row{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line);padding:15px 0}
+.row b{font-weight:700}.row span{font-size:clamp(18px,1.9vw,23px);line-height:1.35;font-weight:600}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}.row b{color:var(--mute);font-size:15px}}
+</style>
+<section class="band" id="stack"><div class="in"><h2>What I work with</h2><div id="rows"></div></div></section>
+
+<style>
+#contact{background:var(--red);color:light-dark(#fff,#0e0e0e)}
+#contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px 48px;align-items:end}
+#contact p{margin-top:14px;font-size:18px}.go{display:grid;gap:10px}
+.go a,.go button{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;font:700 17px/1.2 Archivo,Helvetica,Arial,sans-serif;text-decoration:none;border:2px solid currentColor;color:inherit;overflow-wrap:anywhere}
+.go a:first-child{background:light-dark(#fff,#0e0e0e);color:light-dark(#0b0b0b,#fff);border-color:transparent}
+#contact :focus-visible{outline-color:currentColor}
+@media(max-width:820px){#contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="contact"><div class="in">
+<div><h2>I'd love to hear what you're building</h2><p>I'm based in Atlanta and open to relocating. If you're hiring for streaming, lakehouse or data platform work, send me a message.</p></div>
+<div class="go"><a href="https://www.linkedin.com/in/prashanth-r-9b682a153/">Message me on LinkedIn</a><a href="mailto:prashanthkunduru5@gmail.com">prashanthkunduru5@gmail.com</a><button id="copy">Copy email address</button></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),amt=[420,1250,310,980,2200,150,760,540,1890,330,675,1100],order=['ok','lost','dup','late'],
+say={ok:'delivered',lost:'missing',dup:'delivered twice',late:'arrived after the cutoff'},usd=n=>'$'+n.toLocaleString('en-US'),id=i=>'P'+String(i+1).padStart(2,'0');
+let st=amt.map(()=>'ok');
+const preset=k=>{st=amt.map(()=>'ok');if(k==='both'){st[2]='dup';st[6]='lost'}if(k==='late')st[8]='late'};
+$('feed').innerHTML=amt.map((a,i)=>`<button class="pay" id="pay${i}" data-i="${i}"></button>`).join('');
+const draw=()=>{
+amt.forEach((a,i)=>{const s=st[i],t=`${id(i)}<br>${usd(a)}`,b=$('pay'+i);
+b.setAttribute('aria-label',`${id(i)}, ${usd(a)}, ${say[s]}. Change`);
+b.innerHTML=`<span class="s">${t}</span><i></i><div>${s==='lost'?`<span class="none">Lost<br>${id(i)}</span>`:s==='late'?`<span class="late">Late<br>${id(i)}</span>`:`<span class="o">${t}</span>`+(s==='dup'?`<span class="dup">Twice<br>${id(i)}</span>`:'')}</div>`});
+const n={ok:1,dup:2,lost:0,late:0},rows=st.reduce((x,s)=>x+n[s],0),src=amt.reduce((x,a)=>x+a,0),out=amt.reduce((x,a,i)=>x+a*n[st[i]],0),
+list=k=>st.map((s,i)=>s===k?id(i):0).filter(Boolean),L=list('lost'),D=list('dup'),T=list('late'),bad=L.length+D.length+T.length;
+const put=(c,t,v,m,x)=>{$(c).textContent=v;$(c).className=x?'bad':'';$(t).textContent=m};
+put('c1','t1',`${rows} of ${amt.length}`,rows===amt.length?(bad?'Looks fine, but it is wrong':'Matches'):'Off, but not why',rows!==amt.length);
+put('c2','t2',out===src?usd(out):(out<src?'−':'+')+usd(Math.abs(out-src)),out===src?'Matches the source':'Off, but not which payment',out!==src);
+put('c3','t3',bad?`${bad} ${bad>1?'problems':'problem'} found`:'All clear',bad?[L.length&&`Missing: ${L.join(', ')}. Recover from source.`,D.length&&`Duplicate: ${D.join(', ')}. Remove the extra copy.`,T.length&&`Late: ${T.join(', ')}. Not lost, include in the next run.`].filter(Boolean).join(' '):'Every payment arrived once, on time.',bad>0);
+};
+const press=k=>document.querySelectorAll('.bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+$('feed').addEventListener('click',e=>{const b=e.target.closest('.pay');if(!b)return;const i=+b.dataset.i;st[i]=order[(order.indexOf(st[i])+1)%4];press('');draw()});
+document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{preset(b.dataset.k);press(b.dataset.k);draw()}));
+preset('both');press('both');draw();
+$('parts').innerHTML=[96,18,24,14,71,20].map((w,i)=>`<div class="part"><span>Partition ${i}</span><i class="${w>60?'hot':''}" style="width:${w}%"></i></div>`).join('')+'<small>Uneven partitions overload a few workers while the rest wait. Illustration, not real data.</small>';
+$('tiny').innerHTML='<i></i>'.repeat(72);
+$('jobs').innerHTML=[['2025 – now','Senior Data Engineer','Charter Communications (Spectrum), Atlanta','Streaming lakehouse for network, device and outage data. Also IAM, Terraform and AI infrastructure on SageMaker and Bedrock.'],['2023 – 2025','Senior Data Engineer','Northern Trust','Payments and transaction pipelines for risk, finance and regulatory reporting.'],['2020 – 2021','Data Engineer','Optum','Claims and member data, streaming ingestion and privacy masking across AWS and Google Cloud.'],['2018 – 2020','Data Engineer','Birlasoft, India','Spark and Hive pipelines on Hadoop.']].map(j=>`<div class="job"><time>${j[0]}</time><div><b>${j[1]}</b><span>${j[2]}</span></div><p>${j[3]}</p></div>`).join('');
+$('rows').innerHTML=[['Processing','Spark, Flink, Kafka, Spark Structured Streaming'],['Lakehouse and warehouse','Iceberg, Trino, Athena, Snowflake, BigQuery, Redshift'],['Languages','Python, Scala, SQL, Java'],['Cloud','AWS (EMR, EKS, MSK, Glue, Lake Formation, Lambda), Google Cloud'],['Platform and delivery','Terraform, Kubernetes, Airflow, GitLab, Jenkins'],['AI infrastructure','SageMaker, Bedrock, AgentCore']].map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+$('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('prashanthkunduru5@gmail.com');e.target.textContent='Copied'}catch{e.target.textContent='Copy it from the button above'}});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),svg=$('pipe'),mq=matchMedia('(max-width:820px)'),
+names=[['Source','payments'],['Kafka','waiting line'],['Flink','processes'],['My check','match by ID'],['Iceberg','clean table']],
+say={run:'Each square is a payment. The check removes duplicates and holds late ones for the next run.',slow:'Flink is slow now, so payments pile up in Kafka. Nothing is lost. It recovers by itself in a few seconds.',rec:'Flink is healthy again and is working through the backlog.'};
+let L,P=[],q=[],sent=0,saved=0,gone=0,t=0,nextIn=0,nextOut=0,nextRun=5,mode='run',slowEnd=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false,last=0;
+const layout=()=>{
+const m=mq.matches;
+L=m?{w:360,h:640,bw:116,bh:46,st:[0,1,2,3,4].map(i=>[92,34+i*140]),bin:[[285,404],[285,500]],q:i=>[172+(i%9)*18,150+Math.floor(i/9)*18]}
+:{w:1200,h:270,bw:136,bh:56,st:[0,1,2,3,4].map(i=>[70+i*265,110]),bin:[[800,232],[1010,232]],q:i=>[279+(i%7)*18,52-Math.floor(i/7)*18]};
+const c=L.st[3],e=L.st[4],[a,b]=L.bin;
+svg.setAttribute('viewBox',`0 0 ${L.w} ${L.h}`);
+L.path={dup:m?[c,[a[0],c[1]],a]:[c,[c[0],a[1]],a].map((p,i)=>i===1?[a[0],c[1]]:p),
+late:m?[c,[210,c[1]],[210,b[1]],b]:[[c[0]+30,c[1]],[c[0]+30,170],[b[0],170],b],
+back:m?[b,[285,e[1]],e]:[b,[e[0]+52,b[1]],[e[0]+52,e[1]]]};
+if(!m)L.path.dup=[[a[0],c[1]],a];
+const pl=p=>p.map(x=>x.join()).join(' ');
+svg.innerHTML=`<polyline class="rail" points="${pl([L.st[0],e])}"/>`+['dup','late','back'].map(k=>`<polyline class="side" points="${pl(L.path[k])}"/>`).join('')+'<g id="pk"></g>'+
+names.map((n,i)=>{const[x,y]=L.st[i];return`<rect class="st" id="s${i}" x="${x-L.bw/2}" y="${y-L.bh/2}" width="${L.bw}" height="${L.bh}"/><text class="stt" x="${x}" y="${y+6}">${n[0]}</text>`+(i===3&&!m?'':`<text class="sub" x="${x}" y="${y+L.bh/2+19}" ${m?`style="paint-order:stroke;stroke:var(--bg);stroke-width:6px"`:''}>${n[1]}</text>`)}).join('')+
+[['Removed','binr'],['Next run','']].map((n,i)=>{const[x,y]=L.bin[i];return`<rect class="bin ${n[1]}" x="${x-56}" y="${y-19}" width="112" height="38" style="fill:var(--bg)"/><text class="bt" x="${x}" y="${y+5}">${n[0]}</text>`}).join('');
+};
+const along=(p,f)=>{const d=p.slice(1).map((b,i)=>Math.hypot(b[0]-p[i][0],b[1]-p[i][1]));let r=f*d.reduce((a,b)=>a+b,0);for(let i=0;i<d.length;i++){if(r<=d[i]||i===d.length-1){const k=d[i]?Math.min(1,r/d[i]):1;return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}r-=d[i]}};
+const go=(p,leg)=>{p.leg=leg;p.f=0};
+const dur={0:1.6,2:1.5,3:1.5,dup:1,late:1.5,back:1.5};
+const setMode=m=>{mode=m;$('lsay').textContent=say[m];$('lslow').setAttribute('aria-pressed',m==='slow');$('lslow').textContent=m==='slow'?'Fix Flink':'Slow down Flink';$('s2').classList.toggle('slow',m==='slow')};
+const step=dt=>{
+t+=dt;
+if(t>=nextIn){const r=Math.random(),k=r<.1?'dup':r<.2?'late':'ok';P.push({k,leg:0,f:0});sent++;nextIn=t+.38+Math.random()*.2}
+if(mode==='slow'&&t>slowEnd)setMode('rec');
+if(mode==='rec'&&q.length<2)setMode('run');
+if(q.length&&t>=nextOut){go(q.shift(),2);nextOut=t+(mode==='slow'?1.3:mode==='rec'?.2:.3)}
+if(t>=nextRun){P.forEach(p=>{if(p.leg==='held')go(p,'back')});nextRun=t+7}
+for(const p of P){
+if(!(p.leg in dur))continue;
+p.f+=dt/dur[p.leg];if(p.f<1)continue;
+if(p.leg===0){p.leg='q';q.push(p)}
+else if(p.leg===2)go(p,p.k==='ok'?3:p.k);
+else if(p.leg==='late')p.leg='held';
+else{p.leg='x';p.k==='dup'?gone++:saved++}
+}
+P=P.filter(p=>p.leg!=='x');
+};
+const paint=()=>{
+$('pk').innerHTML=P.filter(p=>p.leg!=='held').map(p=>{const i=p.leg==='q'?q.indexOf(p):-1;if(i>44)return'';
+const[x,y]=i>=0?L.q(i):p.leg in L.path?along(L.path[p.leg],p.f):along([L.st[p.leg===0?0:p.leg],L.st[p.leg===0?1:p.leg+1]],p.f);
+return`<rect class="${p.k}" x="${(x-7).toFixed(1)}" y="${(y-7).toFixed(1)}" width="14" height="14"/>`}).join('');
+const held=P.filter(p=>p.leg==='held').length;[sent,saved,gone,held,P.length-held].forEach((v,i)=>$('n'+i).textContent=v);
+};
+const loop=n=>{if(!on||!seen)return;step(Math.min(.05,(n-last)/1000));last=n;paint();requestAnimationFrame(loop)};
+const wake=()=>{last=performance.now();requestAnimationFrame(loop)};
+const label=()=>$('lplay').textContent=on?'Pause':'Play';
+layout();setMode('run');for(let i=0;i<400;i++)step(.03);paint();label();
+mq.addEventListener('change',()=>{layout();setMode(mode);paint()});
+$('lslow').addEventListener('click',()=>{if(mode==='slow')setMode('rec');else{setMode('slow');slowEnd=t+12;if(!on){on=true;label();wake()}}});
+$('lplay').addEventListener('click',()=>{on=!on;label();if(on)wake()});
+new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!seen){seen=true;wake()}else seen=v}).observe(svg);
+}
+</script>
+</body>
+</html>
